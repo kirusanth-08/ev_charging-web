@@ -1,0 +1,65 @@
+import React from 'react'
+import { Routes, Route, Navigate } from 'react-router-dom'
+import Login from './pages/Login.jsx'
+import Dashboard from './pages/Dashboard.jsx'
+import Owners from './pages/Owners.jsx'
+import Stations from './pages/Stations.jsx'
+import Bookings from './pages/Bookings.jsx'
+import NotFound from './pages/NotFound.jsx'
+import PrivateRoute from './routes/PrivateRoute.jsx'
+import Navbar from './components/Navbar.jsx'
+import Sidebar from './components/Sidebar.jsx'
+import { useAuth } from './context/AuthContext.jsx'
+
+/**
+ * App root: Defines routes and layout.
+ * Shows Navbar/Sidebar when authenticated; Login page otherwise.
+ */
+export default function App() {
+  const { isAuthenticated } = useAuth()
+
+  return (
+    <div className="min-h-screen">
+      {isAuthenticated && <Navbar />}
+      <div className="flex">
+        {isAuthenticated && <Sidebar />}
+        <main className={`flex-1 ${isAuthenticated ? 'p-4 md:p-6' : ''}`}>
+          <Routes>
+            <Route path="/login" element={<Login />} />
+
+            <Route element={<PrivateRoute />}>
+              <Route index element={<Dashboard />} />
+              <Route
+                path="/owners"
+                element={
+                  <PrivateRoute allowedRoles={['Backoffice']}>
+                    <Owners />
+                  </PrivateRoute>
+                }
+              />
+              <Route
+                path="/stations"
+                element={
+                  <PrivateRoute allowedRoles={['Backoffice', 'Operator']}>
+                    <Stations />
+                  </PrivateRoute>
+                }
+              />
+              <Route
+                path="/bookings"
+                element={
+                  <PrivateRoute allowedRoles={['Backoffice', 'Operator']}>
+                    <Bookings />
+                  </PrivateRoute>
+                }
+              />
+            </Route>
+
+            <Route path="/404" element={<NotFound />} />
+            <Route path="*" element={<Navigate to={isAuthenticated ? "/404" : "/login"} replace />} />
+          </Routes>
+        </main>
+      </div>
+    </div>
+  )
+}
