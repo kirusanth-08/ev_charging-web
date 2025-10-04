@@ -65,7 +65,7 @@ export const OwnersAPI = {
   remove: (nic) => api.delete(`/EvOwner/${encodeURIComponent(nic)}`),
   
   // Activate EV owner
-  activate: (nic) => api.patch(`/EvOwner/${encodeURIComponent(nic)}/activate`),
+  activate: (nic) => api.patch(`/EvOwner/${encodeURIComponent(nic)}/reactivate`),
   
   // Deactivate EV owner
   deactivate: (nic) => api.patch(`/EvOwner/${encodeURIComponent(nic)}/deactivate`),
