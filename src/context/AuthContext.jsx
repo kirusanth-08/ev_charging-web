@@ -33,25 +33,28 @@ export function AuthProvider({ children }) {
 
   const isAuthenticated = !!token
 
-  const login = async (emailOrUsername, password, role) => {
-    // role is explicitly selected in UI, pass to backend or validate client-side
-    const { data } = await api.post('/auth/login', {
-      username: emailOrUsername,
-      password,
-      role
-    })
-    // Expecting backend returns: { token, user: { id, name, email, role } }
-    const { token: tkn, user: usr } = data
-    if (!usr?.role || usr.role !== role) {
-      // Optional: enforce role match if backend doesn't
-      throw new Error('Role mismatch. Please select the correct role.')
-    }
-    setToken(tkn)
-    setUser(usr)
-    setAuthToken(tkn)
-    localStorage.setItem(STORAGE_KEY, JSON.stringify({ token: tkn, user: usr }))
-    navigate('/', { replace: true })
+const login = async (emailOrUsername, password, role) => {
+  const { data } = await api.post('/auth/login', {
+    username: emailOrUsername,
+    password,
+    role
+  })
+
+  // API wraps response => { success, message, data }
+  const { token: tkn, role: backendRole, username } = data.data
+
+  if (!backendRole || backendRole !== role) {
+    throw new Error('Role mismatch. Please select the correct role.')
   }
+
+  const usr = { username, role: backendRole }
+  setToken(tkn)
+  setUser(usr)
+  setAuthToken(tkn)
+  localStorage.setItem(STORAGE_KEY, JSON.stringify({ token: tkn, user: usr }))
+  navigate('/', { replace: true })
+}
+
 
   const logout = () => {
     setToken(null)

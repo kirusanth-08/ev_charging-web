@@ -71,7 +71,7 @@ export default function Login() {
               onChange={onChange}
             >
               <option value="Backoffice">Backoffice</option>
-              <option value="Operator">Station Operator</option>
+              <option value="StationOperator">Station Operator</option>
             </select>
           </div>
           <button

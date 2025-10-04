@@ -11,7 +11,7 @@ import { createBrowserHistory } from 'history'
 export const history = createBrowserHistory()
 
 export const api = axios.create({
-  baseURL: import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000/api',
+  baseURL: import.meta.env.VITE_API_BASE_URL || 'http://localhost:5108/api',
   timeout: 15000
 })
 
