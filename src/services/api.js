@@ -23,13 +23,12 @@ export function setAuthToken(token) {
   }
 }
 
-// Interceptor to e.g., handle 401 and refresh if needed
+// Interceptor to handle 401 and refresh if needed
 api.interceptors.response.use(
   (res) => res,
   (err) => {
     if (err?.response?.status === 401) {
-      // Optionally clear auth and redirect to login
-      // Avoid circular import by directly clearing localStorage
+      // Clear auth and redirect to login
       localStorage.removeItem('auth')
       delete api.defaults.headers.common['Authorization']
       // Best-effort redirect
@@ -48,13 +47,28 @@ export const AuthAPI = {
   login: (payload) => api.post('/auth/login', payload),
 }
 
-// EV Owners (Backoffice only)
+// EV Owners API (Backoffice only)
 export const OwnersAPI = {
-  list: (params = {}) => api.get('/users', { params }), // filter/search via query params if backend supports
-  create: (payload) => api.post('/users', payload),
-  update: (nic, payload) => api.put(`/users/${encodeURIComponent(nic)}`, payload),
-  remove: (nic) => api.delete(`/users/${encodeURIComponent(nic)}`),
-  activate: (nic, active) => api.patch(`/users/${encodeURIComponent(nic)}/activation`, { active }),
+  // Get all EV owners
+  list: (params = {}) => api.get('/EvOwner', { params }),
+  
+  // Add new EV owner (backoffice)
+  create: (payload) => api.post('/EvOwner/backoffice/add', payload),
+  
+  // Update EV owner by NIC
+  update: (nic, payload) => api.put(`/EvOwner/${encodeURIComponent(nic)}`, payload),
+  
+  // Get single EV owner by NIC
+  get: (nic) => api.get(`/EvOwner/${encodeURIComponent(nic)}`),
+  
+  // Delete EV owner (if your backend supports it)
+  remove: (nic) => api.delete(`/EvOwner/${encodeURIComponent(nic)}`),
+  
+  // Activate EV owner
+  activate: (nic) => api.patch(`/EvOwner/${encodeURIComponent(nic)}/activate`),
+  
+  // Deactivate EV owner
+  deactivate: (nic) => api.patch(`/EvOwner/${encodeURIComponent(nic)}/deactivate`),
 }
 
 // Stations (Backoffice + Operator)

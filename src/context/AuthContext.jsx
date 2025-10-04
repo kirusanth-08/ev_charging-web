@@ -14,6 +14,7 @@ const STORAGE_KEY = 'auth'
 export function AuthProvider({ children }) {
   const [token, setToken] = useState(null)
   const [user, setUser] = useState(null)
+  const [loading, setLoading] = useState(true) // Add loading state
   const navigate = useNavigate()
 
   useEffect(() => {
@@ -29,32 +30,32 @@ export function AuthProvider({ children }) {
         localStorage.removeItem(STORAGE_KEY)
       }
     }
+    setLoading(false) // Mark initialization as complete
   }, [])
 
   const isAuthenticated = !!token
 
-const login = async (emailOrUsername, password, role) => {
-  const { data } = await api.post('/auth/login', {
-    username: emailOrUsername,
-    password,
-    role
-  })
+  const login = async (emailOrUsername, password, role) => {
+    const { data } = await api.post('/auth/login', {
+      username: emailOrUsername,
+      password,
+      role
+    })
 
-  // API wraps response => { success, message, data }
-  const { token: tkn, role: backendRole, username } = data.data
+    // API wraps response => { success, message, data }
+    const { token: tkn, role: backendRole, username } = data.data
 
-  if (!backendRole || backendRole !== role) {
-    throw new Error('Role mismatch. Please select the correct role.')
+    if (!backendRole || backendRole !== role) {
+      throw new Error('Role mismatch. Please select the correct role.')
+    }
+
+    const usr = { username, role: backendRole }
+    setToken(tkn)
+    setUser(usr)
+    setAuthToken(tkn)
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ token: tkn, user: usr }))
+    navigate('/', { replace: true })
   }
-
-  const usr = { username, role: backendRole }
-  setToken(tkn)
-  setUser(usr)
-  setAuthToken(tkn)
-  localStorage.setItem(STORAGE_KEY, JSON.stringify({ token: tkn, user: usr }))
-  navigate('/', { replace: true })
-}
-
 
   const logout = () => {
     setToken(null)
@@ -65,8 +66,8 @@ const login = async (emailOrUsername, password, role) => {
   }
 
   const value = useMemo(() => ({
-    token, user, isAuthenticated, login, logout
-  }), [token, user, isAuthenticated])
+    token, user, isAuthenticated, loading, login, logout
+  }), [token, user, isAuthenticated, loading])
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
 }
