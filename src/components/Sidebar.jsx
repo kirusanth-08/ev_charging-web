@@ -20,6 +20,7 @@ export default function Sidebar() {
         <nav className="space-y-1">
           <NavLink to="/" end className={linkClass}>Dashboard</NavLink>
           {isBackoffice && <NavLink to="/owners" className={linkClass}>EV Owners</NavLink>}
+           {isBackoffice && <NavLink to="/operators" className={linkClass}>Ev Operators</NavLink>}
           <NavLink to="/stations" className={linkClass}>Stations</NavLink>
           <NavLink to="/bookings" className={linkClass}>Bookings</NavLink>
         </nav>

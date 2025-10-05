@@ -71,6 +71,27 @@ export const OwnersAPI = {
   deactivate: (nic) => api.patch(`/EvOwner/${encodeURIComponent(nic)}/deactivate`),
 }
 
+// Station Operator Invitations API (Backoffice only)
+export const OperatorInvitationsAPI = {
+  // Send invitation to new operator
+  sendInvite: (payload) => api.post('/StationOperatorInvitation/invite', payload),
+  
+  // Get all pending invitations
+  listPending: () => api.get('/StationOperatorInvitation/pending'),
+  
+  // Verify invitation token (public)
+  verifyToken: (token) => api.get(`/StationOperatorInvitation/verify/${token}`),
+  
+  // Complete registration (public)
+  completeRegistration: (payload) => api.post('/StationOperatorInvitation/register', payload),
+  
+  // Resend invitation
+  resend: (payload) => api.post('/StationOperatorInvitation/resend', payload),
+  
+  // Delete/cancel invitation
+  delete: (invitationId) => api.delete(`/StationOperatorInvitation/${invitationId}`),
+}
+
 // Stations (Backoffice + Operator)
 export const StationsAPI = {
   list: (params = {}) => api.get('/stations', { params }),

@@ -3,6 +3,7 @@ import { Routes, Route, Navigate } from 'react-router-dom'
 import Login from './pages/Login.jsx'
 import Dashboard from './pages/Dashboard.jsx'
 import Owners from './pages/Owners.jsx'
+import Operators from './pages/Operators.jsx'
 import Stations from './pages/Stations.jsx'
 import Bookings from './pages/Bookings.jsx'
 import NotFound from './pages/NotFound.jsx'
@@ -34,6 +35,14 @@ export default function App() {
                 element={
                   <PrivateRoute allowedRoles={['Backoffice']}>
                     <Owners />
+                  </PrivateRoute>
+                }
+              />
+                  <Route
+                path="/operators"
+                element={
+                  <PrivateRoute allowedRoles={['Backoffice']}>
+                    <Operators />
                   </PrivateRoute>
                 }
               />
