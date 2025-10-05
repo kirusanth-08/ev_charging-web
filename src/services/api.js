@@ -94,11 +94,11 @@ export const OperatorInvitationsAPI = {
 
 // Stations (Backoffice + Operator)
 export const StationsAPI = {
-  list: (params = {}) => api.get('/stations', { params }),
-  create: (payload) => api.post('/stations', payload),
-  update: (id, payload) => api.put(`/stations/${id}`, payload),
-  deactivate: (id) => api.post(`/stations/${id}/deactivate`), // server should block if active bookings exist
-  updateSchedule: (id, payload) => api.put(`/stations/${id}/schedule`, payload),
+  list: (params = {}) => api.get('/station', { params }),
+  create: (payload) => api.post('/station', payload),
+  update: (id, payload) => api.put(`/station/${id}`, payload),
+  deactivate: (id) => api.post(`/station/${id}/deactivate`), // server should block if active bookings exist
+  updateSchedule: (id, payload) => api.put(`/station/${id}/schedule`, payload),
 }
 
 // Bookings (Backoffice + Operator)
