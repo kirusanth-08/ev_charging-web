@@ -94,6 +94,7 @@ export const OperatorInvitationsAPI = {
 
 // Stations (Backoffice + Operator)
 export const StationsAPI = {
+  lists: () => api.get('/Station/operators'),
   list: (params = {}) => api.get('/station', { params }),
   create: (payload) => api.post('/station', payload),
   update: (id, payload) => api.put(`/station/${id}`, payload),

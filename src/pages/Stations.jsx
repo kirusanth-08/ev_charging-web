@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState, useRef } from 'react'
 import { MapPin, Navigation, Search, Plus, X, Loader } from 'lucide-react'
 import { StationsAPI } from '../services/api'
 
+
 export default function Stations() {
   const [stations, setStations] = useState([])
   const [loading, setLoading] = useState(true)
@@ -54,6 +55,7 @@ export default function Stations() {
           longitude: payload.location.longitude
         },
         type: payload.type,
+        operatorId: payload.operatorId, // Add operatorId
         slots: payload.slots.map(slot => ({
           slotNumber: slot.slotNumber,
           isAvailable: slot.isAvailable,
@@ -151,8 +153,8 @@ export default function Stations() {
                   </td>
                   <td className="px-4 py-2">{s.availableSlots || s.slots?.length || 0}</td>
                   <td className="px-4 py-2">
-                    <span className={`px-2 py-1 rounded text-xs ${s.active !== false ? 'bg-emerald-50 text-emerald-700' : 'bg-gray-100 text-gray-700'}`}>
-                      {s.active !== false ? 'Active' : 'Inactive'}
+                    <span className={`px-2 py-1 rounded text-xs ${s.isActive !== false ? 'bg-emerald-50 text-emerald-700' : 'bg-gray-100 text-gray-700'}`}>
+                      {s.isActive !== false ? 'Active' : 'Inactive'}
                     </span>
                   </td>
                   <td className="px-4 py-2 space-x-2">
@@ -499,11 +501,32 @@ function StationFormModal({ initial, onClose, onSave }) {
       longitude: initial?.location?.longitude || 80.7718,
     },
     type: initial?.type || 'AC',
+    operatorId: initial?.operatorId || '', 
     slots: initial?.slots || [{ slotNumber: 1, isAvailable: true, powerRating: 22, connectorType: 'Type2' }],
     active: initial?.active ?? true,
   })
+  
+  const [operators, setOperators] = useState([])
+  const [loadingOperators, setLoadingOperators] = useState(false)
 
   const isEdit = !!(initial?.id || initial?.stationId)
+
+  // Fetch operators on mount
+  useEffect(() => {
+    const fetchOperators = async () => {
+      setLoadingOperators(true)
+      try {
+        const { data } = await StationsAPI.lists()
+        setOperators(data?.data || data || [])
+      } catch (error) {
+        console.error('Failed to load operators:', error)
+        alert('Failed to load operators. Please refresh the page.')
+      } finally {
+        setLoadingOperators(false)
+      }
+    }
+    fetchOperators()
+  }, [])
 
   const onChange = (e) => {
     const { name, type, value, checked } = e.target
@@ -579,6 +602,30 @@ function StationFormModal({ initial, onClose, onSave }) {
                   <option value="AC">AC (Alternating Current)</option>
                   <option value="DC">DC (Direct Current - Fast)</option>
                 </select>
+              </div>
+              <div className="md:col-span-2">
+                <label className="block text-sm font-medium mb-1">Station Operator *</label>
+                {loadingOperators ? (
+                  <div className="flex items-center gap-2 text-sm text-gray-600 px-3 py-2 border rounded bg-gray-50">
+                    <Loader className="w-4 h-4 animate-spin" />
+                    <span>Loading operators...</span>
+                  </div>
+                ) : (
+                  <select 
+                    name="operatorId" 
+                    value={form.operatorId} 
+                    onChange={onChange} 
+                    className="w-full border rounded px-3 py-2"
+                    required
+                  >
+                    <option value="">Select an operator</option>
+                    {operators.map(op => (
+                      <option key={op.operatorId} value={op.operatorId}>
+                        {op.name} ({op.operatorId})
+                      </option>
+                    ))}
+                  </select>
+                )}
               </div>
             </div>
           </div>
