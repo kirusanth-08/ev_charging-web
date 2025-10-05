@@ -10,7 +10,7 @@ import PrivateRoute from './routes/PrivateRoute.jsx'
 import Navbar from './components/Navbar.jsx'
 import Sidebar from './components/Sidebar.jsx'
 import { useAuth } from './context/AuthContext.jsx'
-
+import RegisterOperator from './pages/RegisterOperator.jsx'
 /**
  * App root: Defines routes and layout.
  * Shows Navbar/Sidebar when authenticated; Login page otherwise.
@@ -55,6 +55,7 @@ export default function App() {
               />
             </Route>
 
+            <Route path="/register-operator" element={< RegisterOperator/>} />
             <Route path="/404" element={<NotFound />} />
             <Route path="*" element={<Navigate to={isAuthenticated ? "/404" : "/login"} replace />} />
           </Routes>
