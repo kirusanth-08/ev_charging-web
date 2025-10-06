@@ -8,6 +8,7 @@ import Stations from './pages/Stations.jsx'
 import Bookings from './pages/Bookings.jsx'
 import NotFound from './pages/NotFound.jsx'
 import PrivateRoute from './routes/PrivateRoute.jsx'
+import StationOperation from './pages/StationOperation.jsx'
 import Navbar from './components/Navbar.jsx'
 import Sidebar from './components/Sidebar.jsx'
 import { useAuth } from './context/AuthContext.jsx'
@@ -49,15 +50,23 @@ export default function App() {
               <Route
                 path="/stations"
                 element={
-                  <PrivateRoute allowedRoles={['Backoffice', 'Operator']}>
+                  <PrivateRoute allowedRoles={['Backoffice', 'StationOperator']}>
                     <Stations />
+                  </PrivateRoute>
+                }
+              />
+              <Route
+                path="/stationOperator"
+                element={
+                  <PrivateRoute allowedRoles={['Backoffice', 'StationOperator']}>
+                    <StationOperation/>
                   </PrivateRoute>
                 }
               />
               <Route
                 path="/bookings"
                 element={
-                  <PrivateRoute allowedRoles={['Backoffice', 'Operator']}>
+                  <PrivateRoute allowedRoles={['Backoffice', 'StationOperator']}>
                     <Bookings />
                   </PrivateRoute>
                 }

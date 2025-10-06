@@ -95,11 +95,20 @@ export const OperatorInvitationsAPI = {
 // Stations (Backoffice + Operator)
 export const StationsAPI = {
   lists: () => api.get('/Station/operators'),
-  list: (params = {}) => api.get('/station', { params }),
-  create: (payload) => api.post('/station', payload),
-  update: (id, payload) => api.put(`/station/${id}`, payload),
-  deactivate: (id) => api.post(`/station/${id}/deactivate`), // server should block if active bookings exist
-  updateSchedule: (id, payload) => api.put(`/station/${id}/schedule`, payload),
+  list: (params = {}) => api.get('/Station', { params }),
+  create: (payload) => api.post('/Station', payload),
+  update: (id, payload) => api.put(`/Station/${id}`, payload),
+  deactivate: (id) => api.post(`/Station/${id}/deactivate`), // server should block if active bookings exist
+  updateSchedule: (id, payload) => api.put(`/Station/${id}/schedule`, payload),
+}
+
+// Station Operator specific APIs
+export const StationOperatorAPI = {
+  // Get stations owned by the logged-in operator
+  list: () => api.get('/Station/operator/stations'),
+  
+  // Update station (operator can only update their own stations)
+  update: (stationId, payload) => api.put(`/Station/${stationId}`, payload),
 }
 
 // Bookings (Backoffice + Operator)
