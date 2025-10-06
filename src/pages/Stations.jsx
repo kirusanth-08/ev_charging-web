@@ -205,12 +205,12 @@ export default function Stations() {
                     </span>
                   </td>
                   <td className="px-4 py-2 space-x-2">
-                    {/* <button
+                    <button
                       onClick={() => openEdit(s)}
                       className="px-3 py-1.5 rounded bg-blue-600 text-white text-xs hover:bg-blue-700"
                     >
                       Edit
-                    </button> */}
+                    </button>
                     <button
                       onClick={() => openSchedule(s)}
                       className="px-3 py-1.5 rounded bg-indigo-600 text-white text-xs hover:bg-indigo-700"
@@ -262,7 +262,7 @@ export default function Stations() {
 }
 
 // Google Maps API Key
-const GOOGLE_MAPS_API_KEY = process.env.REACT_APP_GOOGLE_MAPS_API_KEY || "" ;
+const GOOGLE_MAPS_API_KEY ="AIzaSyBaeXQQc-68GUbpWROAEsTNj2D8ec7q_Jg";
 
 // Interactive Map Component with Google Maps and Click-to-Add functionality
 function StationMap({ stations, onEditStation }) {

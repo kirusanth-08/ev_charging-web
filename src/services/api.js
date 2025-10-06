@@ -97,7 +97,7 @@ export const StationsAPI = {
   lists: () => api.get('/Station/operators'),
   list: (params = {}) => api.get('/Station', { params }),
   create: (payload) => api.post('/Station', payload),
-  update: (id, payload) => api.put(`/Station/${id}`, payload),
+  update: (id, payload) => api.put(`/Station/backoffice/${id}`, payload),
   deactivate: (id) => api.post(`/Station/${id}/deactivate`), // server should block if active bookings exist
   updateSchedule: (id, payload) => api.put(`/Station/${id}/schedule`, payload),
 }
