@@ -24,7 +24,8 @@ export default function Sidebar() {
           {isBackoffice && <NavLink to="/operators" className={linkClass}>Ev Operators</NavLink>}
           {isBackoffice &&<NavLink to="/stations" className={linkClass}>Stations</NavLink>}
           {isOperator && <NavLink to="/stationOperator" className={linkClass}>Stations</NavLink>}
-          <NavLink to="/bookings" className={linkClass}>Bookings</NavLink>
+          {/* {isOperator && <NavLink to="/stationOperator/booking" className={linkClass}>Bookings</NavLink>} */}
+          {isBackoffice && <NavLink to="/bookings" className={linkClass}>Bookings</NavLink>}
         </nav>
       </div>
     </aside>

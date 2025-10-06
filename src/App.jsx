@@ -13,6 +13,8 @@ import Navbar from './components/Navbar.jsx'
 import Sidebar from './components/Sidebar.jsx'
 import { useAuth } from './context/AuthContext.jsx'
 import RegisterOperator from './pages/RegisterOperator.jsx'
+import StationOperatorBooking from './pages/StationOperatorBooking.jsx'
+
 /**
  * App root: Defines routes and layout.
  * Shows Navbar/Sidebar when authenticated; Login page otherwise.
@@ -68,6 +70,15 @@ export default function App() {
                 element={
                   <PrivateRoute allowedRoles={['Backoffice', 'StationOperator']}>
                     <Bookings />
+                  </PrivateRoute>
+                }
+              />
+
+                  <Route
+                path="/stationOperator/booking"
+                element={
+                  <PrivateRoute allowedRoles={['StationOperator']}>
+                    <StationOperatorBooking />
                   </PrivateRoute>
                 }
               />
