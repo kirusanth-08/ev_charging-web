@@ -105,11 +105,18 @@ export default function Stations() {
   };
 
   const deactivate = async (id) => {
-    if (!confirm("Deactivate this station?")) return;
+    if (!confirm("Are you sure you want to deactivate this station?")) return;
     try {
-      await StationsAPI.deactivate(id);
+      const response = await StationsAPI.deactivate(id);
+      console.log("Deactivation response:", response);
+
+      // Show success message
+      alert(response?.data?.message || "Station deactivated successfully");
+
+      // Reload the stations list to show updated status
       await load();
     } catch (e) {
+      console.error("Deactivation error:", e);
       alert(
         e?.response?.data?.message ||
           e.message ||
@@ -196,12 +203,12 @@ export default function Stations() {
                   <td className="px-4 py-2">
                     <span
                       className={`px-2 py-1 rounded text-xs ${
-                        s.isActive !== false
+                        s.isActive === true
                           ? "bg-emerald-50 text-emerald-700"
                           : "bg-gray-100 text-gray-700"
                       }`}
                     >
-                      {s.isActive !== false ? "Active" : "Inactive"}
+                      {s.isActive === true ? "Active" : "Inactive"}
                     </span>
                   </td>
                   <td className="px-4 py-2 space-x-2">
@@ -217,12 +224,14 @@ export default function Stations() {
                     >
                       Schedule
                     </button>
-                    <button
-                      onClick={() => deactivate(s.id || s.stationId)}
-                      className="px-3 py-1.5 rounded bg-yellow-500 text-white text-xs hover:bg-yellow-600"
-                    >
-                      Deactivate
-                    </button>
+                    {s.isActive === true && (
+                      <button
+                        onClick={() => deactivate(s.id || s.stationId)}
+                        className="px-3 py-1.5 rounded bg-yellow-500 text-white text-xs hover:bg-yellow-600"
+                      >
+                        Deactivate
+                      </button>
+                    )}
                   </td>
                 </tr>
               ))}
@@ -262,7 +271,7 @@ export default function Stations() {
 }
 
 // Google Maps API Key
-const GOOGLE_MAPS_API_KEY ="AIzaSyBaeXQQc-68GUbpWROAEsTNj2D8ec7q_Jg";
+const GOOGLE_MAPS_API_KEY = "AIzaSyBaeXQQc-68GUbpWROAEsTNj2D8ec7q_Jg";
 
 // Interactive Map Component with Google Maps and Click-to-Add functionality
 function StationMap({ stations, onEditStation }) {
