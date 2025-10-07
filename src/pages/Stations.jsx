@@ -271,8 +271,7 @@ export default function Stations() {
 }
 
 // Google Maps API Key
-const GOOGLE_MAPS_API_KEY = "AIzaSyBaeXQQc-68GUbpWROAEsTNj2D8ec7q_Jg";
-
+const GOOGLE_MAPS_API_KEY = import.meta.env.VITE_GOOGLE_MAPS_KEY;
 
 // Interactive Map Component with Google Maps and Click-to-Add functionality
 function StationMap({ stations, onEditStation }) {
