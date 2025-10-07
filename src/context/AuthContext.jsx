@@ -14,6 +14,7 @@ const STORAGE_KEY = 'auth'
 export function AuthProvider({ children }) {
   const [token, setToken] = useState(null)
   const [user, setUser] = useState(null)
+  const [loading, setLoading] = useState(true) // Add loading state
   const navigate = useNavigate()
 
   useEffect(() => {
@@ -29,23 +30,26 @@ export function AuthProvider({ children }) {
         localStorage.removeItem(STORAGE_KEY)
       }
     }
+    setLoading(false) // Mark initialization as complete
   }, [])
 
   const isAuthenticated = !!token
 
   const login = async (emailOrUsername, password, role) => {
-    // role is explicitly selected in UI, pass to backend or validate client-side
     const { data } = await api.post('/auth/login', {
       username: emailOrUsername,
       password,
       role
     })
-    // Expecting backend returns: { token, user: { id, name, email, role } }
-    const { token: tkn, user: usr } = data
-    if (!usr?.role || usr.role !== role) {
-      // Optional: enforce role match if backend doesn't
+
+    // API wraps response => { success, message, data }
+    const { token: tkn, role: backendRole, username } = data.data
+
+    if (!backendRole || backendRole !== role) {
       throw new Error('Role mismatch. Please select the correct role.')
     }
+
+    const usr = { username, role: backendRole }
     setToken(tkn)
     setUser(usr)
     setAuthToken(tkn)
@@ -62,8 +66,8 @@ export function AuthProvider({ children }) {
   }
 
   const value = useMemo(() => ({
-    token, user, isAuthenticated, login, logout
-  }), [token, user, isAuthenticated])
+    token, user, isAuthenticated, loading, login, logout
+  }), [token, user, isAuthenticated, loading])
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
 }
