@@ -26,33 +26,33 @@ export default function Dashboard() {
       setErr(null);
       try {
         const [ownersRes, stationsRes, bookingsRes] = await Promise.all([
-          // Backoffice may access owners; operator might be restricted on backend. If 403, ignore.
-          OwnersAPI.list().catch(() => ({ data: [] })),
+          OwnersAPI.list().catch(() => ({ data: { count: 0, data: [] } })),
           StationsAPI.list(),
           BookingsAPI.list({ status: "pending" }).catch(() => ({ data: [] })),
         ]);
+
         if (ignore) return;
-        const owners = Array.isArray(ownersRes.data)
-          ? ownersRes.data
-          : ownersRes.data?.items ?? [];
-        const stations = Array.isArray(stationsRes.data)
-          ? stationsRes.data
-          : stationsRes.data?.items ?? [];
+
+        // Use count and data from API responses
+        const ownersCount = ownersRes.data?.count ?? 0;
+        const stations = stationsRes.data?.data ?? [];
         const bookings = Array.isArray(bookingsRes.data)
           ? bookingsRes.data
           : bookingsRes.data?.items ?? [];
 
+        // Count active stations from the data array
         const activeStations = stations.filter(
-          (s) => s.active !== false
+          (s) => s.isActive === true
         ).length;
+
         const now = new Date();
         const upcoming = bookings.filter(
           (b) => new Date(b.startTime) > now
         ).length;
 
         setCounts({
-          owners: owners.length,
-          activeStations,
+          owners: ownersCount,
+          activeStations, // Use filtered active stations count
           upcoming,
         });
       } catch (e) {
